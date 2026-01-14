@@ -150,7 +150,7 @@ int main()
 
             close(sockfd); // Close listening socket in child. Child does not accept new connections, Only parent should call accept(), Prevents descriptor leaks
             // Child only needs new_fd.
-            const char msg[] = "Hello, World!";
+            const char msg[] = "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: 12\r\n\r\nHello Marvel";
             ssize_t sent = send(new_fd, msg, sizeof(msg) - 1, 0);
             if (sent == -1)
             {
